@@ -11,11 +11,11 @@ import Divider from 'material-ui/Divider';
 class Header extends React.Component{
 
     state = {
-        isOpenElectronics: false,
-        isOpenBook: false,
-        isOpenHome: false,
+        isOpenDevelopment: false,
+        isOpenDesign: false,
+        isOpenBusiness: false,
         placeholder: "Search All",
-        searchMenuItems: ["Electronics", "Books", "Home"],
+        searchMenuItems: ["Development", "Design", "Business"],
         dropDownSelected: "All",
         searchBoxText: "",
         shoppingCartOpen: false,
@@ -25,48 +25,37 @@ class Header extends React.Component{
 
     categoryStateChangeHelper = (t) => {
         switch(t.toLowerCase()){
-            case 'electronics':
+            case 'development':
                 this.setState((prevState) => {
                     return {
-                        placeholder: "Search Electronics",
+                        placeholder: "Search Development",
                         searchMenuItems:
                             prevState.searchMenuItems.concat(prevState.dropDownSelected).filter((menuItem) => (
-                                menuItem !== "Electronics"
+                                menuItem !== "Development"
                             )),
-                        dropDownSelected: "Electronics"
+                        dropDownSelected: "Development"
                     }
                 });
                 break;
-            case 'books':
+            case 'design':
                 this.setState((prevState) => {
                     return {
-                        placeholder: "Search Books",
+                        placeholder: "Search Design",
                         searchMenuItems: prevState.searchMenuItems.concat(prevState.dropDownSelected).filter((menuItem) => (
-                            menuItem !== "Books"
+                            menuItem !== "Design"
                         )),
-                        dropDownSelected: "Books"
+                        dropDownSelected: "Design"
                     }
                 });
                 break;
-            case 'homerequirements':
+            case 'business':
                 this.setState((prevState) => {
                     return {
-                        placeholder: "Search Home Requirements",
+                        placeholder: "Search Business",
                         searchMenuItems: prevState.searchMenuItems.concat(prevState.dropDownSelected).filter((menuItem) => (
-                            menuItem !== "Home"
+                            menuItem !== "Business"
                         )),
-                        dropDownSelected: "Home"
-                    }
-                });
-                break;
-            case 'home':
-                this.setState((prevState) => {
-                    return {
-                        placeholder: "Search Home Requirements",
-                        searchMenuItems: prevState.searchMenuItems.concat(prevState.dropDownSelected).filter((menuItem) => (
-                            menuItem !== "Home"
-                        )),
-                        dropDownSelected: "Home"
+                        dropDownSelected: "Business"
                     }
                 });
                 break;
@@ -121,16 +110,16 @@ class Header extends React.Component{
 
     categoryOnHoverIn = (e) => {
         switch(e.target.id){
-            case "electronics-nav-dropdown":{
-                this.setState({ isOpenElectronics: true });
+            case "development-nav-dropdown":{
+                this.setState({ isOpenDevelopment: true });
                 break;
             }
-            case "books-nav-dropdown":{
-                this.setState({ isOpenBook: true });
+            case "design-nav-dropdown":{
+                this.setState({ isOpenDesign: true });
                 break;
             }
-            case "home-requirements-nav-dropdown":{
-                this.setState({ isOpenHome: true });
+            case "business-nav-dropdown":{
+                this.setState({ isOpenBusiness: true });
                 break;
             }
         }
@@ -140,9 +129,9 @@ class Header extends React.Component{
     categoryOnHoverOut = () => {
         this.setState(() => {
            return {
-               isOpenElectronics: false,
-               isOpenBook: false,
-               isOpenHome: false
+               isOpenDevelopment: false,
+               isOpenDesign: false,
+               isOpenBusiness: false
            }
         });
 
@@ -214,53 +203,55 @@ class Header extends React.Component{
             <Navbar>
                 <Navbar.Header>
                     <Navbar.Brand>
-                        <Link to="/">eKart</Link>
+                        <Link to="/">EduCourses</Link>
                     </Navbar.Brand>
                     <Navbar.Toggle />
                 </Navbar.Header>
                 <Navbar.Collapse>
                     <Nav>
                         <NavDropdown
-                            title="Electronics"
-                            id="electronics-nav-dropdown"
+                            title="Development"
+                            id="development-nav-dropdown"
                             onMouseEnter = { this.categoryOnHoverIn }
                             onMouseLeave = { this.categoryOnHoverOut }
-                            open={ this.state.isOpenElectronics }
-                            onClick={() => this.categoryClickHandler("/electronics")}
+                            open={ this.state.isOpenDevelopment }
+                            onClick={() => this.categoryClickHandler("/development")}
                             noCaret
                         >
-                            <MenuItem onClick={() => this.categoryClickHandler("/electronics/tv")}>TV</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/electronics/cellphone")}>Cellphone</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/electronics/camera")}>Camera</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/electronics/laptops")}>Laptops</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/development/webdevelopment")}>Web Development</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/development/mobileapps")}>Mobile Apps</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/development/datascience")}>Data Science</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/development/gamedevelopment")}>Game Development</MenuItem>
                         </NavDropdown>
 
                         <NavDropdown
-                            title="Books"
-                            id="books-nav-dropdown"
+                            title="Design"
+                            id="design-nav-dropdown"
                             onMouseEnter = { this.categoryOnHoverIn }
                             onMouseLeave = { this.categoryOnHoverOut }
-                            open={ this.state.isOpenBook }
-                            onClick={() => this.categoryClickHandler("/books")}
+                            open={ this.state.isOpenDesign }
+                            onClick={() => this.categoryClickHandler("/design")}
                             noCaret
                         >
-                            <MenuItem onClick={() => this.categoryClickHandler("/books/book")}>Book</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/books/novel")}>Novel</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/books/magazine")}>Magazine</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/design/graphicdesign")}>Graphic Design</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/design/uiux")}>UI/UX</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/design/animation")}>Animation</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/design/illustration")}>Illustration</MenuItem>
                         </NavDropdown>
 
                         <NavDropdown
-                            title="Home Requirements"
-                            id="home-requirements-nav-dropdown"
+                            title="Business"
+                            id="business-nav-dropdown"
                             onMouseEnter = { this.categoryOnHoverIn }
                             onMouseLeave = { this.categoryOnHoverOut }
-                            open={ this.state.isOpenHome }
-                            onClick={() => this.categoryClickHandler("/homerequirements")}
+                            open={ this.state.isOpenBusiness }
+                            onClick={() => this.categoryClickHandler("/business")}
                             noCaret
                         >
-                            <MenuItem onClick={() => this.categoryClickHandler("/homerequirements/furniture")}>Furniture</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/homerequirements/lighting")}>Lighting</MenuItem>
-                            <MenuItem onClick={() => this.categoryClickHandler("/homerequirements/mattress")}>Mattress</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/business/entrepreneurship")}>Entrepreneurship</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/business/marketing")}>Marketing</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/business/finance")}>Finance</MenuItem>
+                            <MenuItem onClick={() => this.categoryClickHandler("/business/management")}>Management</MenuItem>
                         </NavDropdown>
 
                     </Nav>

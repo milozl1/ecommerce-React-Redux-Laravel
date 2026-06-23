@@ -13,11 +13,11 @@ const Footer = () => (
                         <tbody>
                         <tr>
                             <td><Link to={"/myaccount"}>My Account</Link></td>
-                            <td><Link to={"/about"}>About Project</Link></td>
+                            <td><Link to={"/about"}>About EduCourses</Link></td>
                             <td><Link to={"/people"}>People</Link></td>
                         </tr>
                         <tr>
-                            <td><Link to={"/myorders"}>My Orders</Link></td>
+                            <td><Link to={"/myorders"}>My Courses</Link></td>
                             <td><a href="https://youtu.be/8nqrYOmumXM" target={"_blank"}>Demo Video</a></td>
                             <td><Link to={"/contact"}>Contact</Link></td>
                         </tr>
@@ -29,7 +29,7 @@ const Footer = () => (
             <Row>
                 <Col lg={12}>
                     <div className={"text-center copyright-height"}>
-                        Copyright &copy; {(new Date().getFullYear())} | ekart
+                        Copyright &copy; {(new Date().getFullYear())} | EduCourses
                     </div>
                 </Col>
             </Row>

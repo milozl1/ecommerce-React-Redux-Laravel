@@ -65,25 +65,12 @@ class ProductInfo extends React.Component {
             productImage: this.state.product.image,
             sellerName: this.state.product.sellerName,
             ratings: this.state.product.ratings,
-            quantity: this.state.quantity,
+            quantity: 1,
             price: this.state.product.price,
             productID: this.state.productID
         };
         this.props.dispatch(addToCart(product));
-        this.setState(() => ({snackbarOpen: true, snackbarMessage: ADDED_TO_CART_SNACKBAR}))
-    };
-
-    onQuantityChange = (e) => {
-        let quantity = e.target.value;
-        if(parseInt(quantity.length) < 3){
-            this.setState(() => ({quantity}));
-        }
-    };
-
-    onQuantityBlur = () => {
-        if(this.state.quantity.length === 0 || (this.state.quantity.length > 0 && parseInt(this.state.quantity) < 1)){
-            this.setState(() => ({quantity: 1}))
-        }
+        this.setState(() => ({snackbarOpen: true, snackbarMessage: "Enrolled in Course"}))
     };
 
     handleSnackbarRequestClose = () => {
@@ -100,7 +87,7 @@ class ProductInfo extends React.Component {
     };
 
     handleUndoAction = () => {
-        if(this.state.snackbarMessage === ADDED_TO_CART_SNACKBAR){
+        if(this.state.snackbarMessage === "Enrolled in Course"){
             ProductInfo.removeItemFromCart(this.state.productID, this.props);
         }
         else{
@@ -115,7 +102,7 @@ class ProductInfo extends React.Component {
             productImage: this.state.product.image,
             sellerName: this.state.product.sellerName,
             ratings: this.state.product.ratings,
-            quantity: this.state.quantity,
+            quantity: 1,
             price: this.state.product.price,
             productID: this.state.productID,
             prevPrice: this.state.product.originalPrice
@@ -131,9 +118,9 @@ class ProductInfo extends React.Component {
         }
         else if(this.state.productNotFound){
             return <InformationPanel
-                    panelTitle={"Product Not available"}
+                    panelTitle={"Course Not available"}
                     informationHeading={"You are on the wrong page!"}
-                    message={"Please click on the appropriate product link to view this product."}
+                    message={"Please click on the appropriate course link to view this course."}
                     />
         }
 
@@ -176,7 +163,7 @@ class ProductInfo extends React.Component {
                                 }
                             </div>
                             <div className={"product-info-seller-name"}>
-                                <span>Sold by: {this.state.product.sellerName}</span>
+                                <span>Instructor: {this.state.product.sellerName}</span>
                             </div>
                             <hr />
                         </div>
@@ -193,23 +180,12 @@ class ProductInfo extends React.Component {
                         </div>
 
                         <div className={"product-info-left-margin"}>
-                            <FormGroup controlId="formQuantitySelect" className={"quantity-select"}>
-                                <ControlLabel>Quantity</ControlLabel>
-                                <FormControl
-                                    type="number"
-                                    value={this.state.quantity}
-                                    onChange={this.onQuantityChange}
-                                    onBlur={this.onQuantityBlur}
-                                />
-                            </FormGroup>
+                            <div className={"margin-bottom-three"}>
+                                <span className={"fast-shipping-span"}>
+                                    <Glyphicon glyph={"ok"} className={"color-darkcyan"}/> Instant access after enrollment.
+                                </span>
+                            </div>
                         </div>
-
-                        {this.state.product.fastShipping ?
-                        <div className={"product-info-left-margin margin-bottom-three"}>
-                            <span className={"fast-shipping-span"}>
-                                <Glyphicon glyph={"ok"} className={"color-darkcyan"}/> This item qualifies for fast shipping.
-                            </span>
-                        </div> : ''}
 
                         <div className={"product-info-left-margin"}>
                             <span>
@@ -217,7 +193,7 @@ class ProductInfo extends React.Component {
                                     bsStyle={"primary"}
                                     className={"add-to-cart-product"}
                                     onClick={this.addToCartOnClick}
-                                >Add to Cart
+                                >Enroll Now
                                 </Button>
                                 {this.props.authentication.isAuthenticated &&
                                 <Button onClick={this.handleAddToWishlist}>Add to Wishlist</Button>}
@@ -231,7 +207,7 @@ class ProductInfo extends React.Component {
                 <Row>
                     <Col lgOffset={4} mdOffset={4} lg={6} md={6}>
                         <div className={"product-info-left-margin"}>
-                            <h2 className={"product-description-heading"}>Product Description:</h2>
+                            <h2 className={"product-description-heading"}>Course Description:</h2>
                             <hr/>
                             <p className={"product-description"}>{this.state.product.productDescription}</p>
                         </div>

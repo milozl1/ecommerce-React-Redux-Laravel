@@ -5,7 +5,7 @@ import LoadingOrderAnimation from 'react-loading-order-with-animation';
 const About = () => (
     <Grid className={"minimum-height about-div"}>
         <Row>
-            <h4>eKart project with React, Redux and PHP Laravel</h4>
+            <h4>EduCourses platform for digital learning, built with React, Redux and PHP Laravel</h4>
             <hr/>
             <Col lg={12} md={12}>
                 <a

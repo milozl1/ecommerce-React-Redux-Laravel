@@ -26,21 +26,21 @@ const appRouter = () => (
             <Header/>
             <Switch>
                 <Route path="/" component={HomePage} exact={true} />
-                <Route path="/electronics" exact={true}
+                <Route path="/development" exact={true}
                        render={(routeProps) => (<Category {...routeProps}
-                                                          apiName={"electronics"}
-                                                          sectionName={"Electronics"}/>)}/>
-                <Route path="/books" exact={true}
+                                                          apiName={"development"}
+                                                          sectionName={"Development"}/>)}/>
+                <Route path="/design" exact={true}
                        render={(routeProps) => (<Category {...routeProps}
-                                                          apiName={"books"}
-                                                          sectionName={"Books"}/>)}/>
-                <Route path="/homerequirements" exact={true}
+                                                          apiName={"design"}
+                                                          sectionName={"Design"}/>)}/>
+                <Route path="/business" exact={true}
                        render={(routeProps) => (<Category {...routeProps}
-                                                          apiName={"homerequirements"}
-                                                          sectionName={"Home Requirements"}/>)}/>
-                <Route path="/electronics/:subcategory" component={SubCategory} exact={true}/>
-                <Route path="/books/:subcategory" component={SubCategory} exact={true}/>
-                <Route path="/homerequirements/:subcategory" exact={true}
+                                                          apiName={"business"}
+                                                          sectionName={"Business"}/>)}/>
+                <Route path="/development/:subcategory" component={SubCategory} exact={true}/>
+                <Route path="/design/:subcategory" component={SubCategory} exact={true}/>
+                <Route path="/business/:subcategory" exact={true}
                        render={(routeProps) => (<SubCategory {...routeProps}
                                                           />)} />
                 <Route path="/search/:category/:query" exact={true} component={SearchResultsComponent} />
