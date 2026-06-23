@@ -1,6 +1,6 @@
-export const ACCESS_TOKEN = "access_token_ekart";
+export const ACCESS_TOKEN = "access_token_educourses";
 
-export const REFRESH_TOKEN = "refresh_token_ekart";
+export const REFRESH_TOKEN = "refresh_token_educourses";
 
 export const LOG_IN = "LOG_IN";
 
@@ -20,11 +20,11 @@ export const REMOVE_FROM_WISHLIST = "REMOVE_FROM_WISHLIST";
 
 export const EMPTY_WISHLIST = "EMPTY_WISHLIST";
 
-export const ADDED_TO_CART_SNACKBAR = "Added to Cart";
+export const ADDED_TO_CART_SNACKBAR = "Enrolled in Course";
 
 export const ADDED_TO_WISHLIST_SNACKBAR = "Added to Wishlist";
 
-export const SUCCESSFUL_ORDER = "Successful order";
+export const SUCCESSFUL_ORDER = "Enrollment successful";
 
 export const ANY = "Any";
 
@@ -45,4 +45,3 @@ export const PRICE_HIGH_TO_LOW = "Price: High to Low";
 export const PRICE_LOW_TO_HIGH = "Price: Low to High";
 
 export const NEW = "New";
-

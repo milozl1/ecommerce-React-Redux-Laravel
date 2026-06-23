@@ -13,16 +13,16 @@ class CategoryController extends Controller
     public function subcategories($subcategory_name){
 
         switch (strtolower($subcategory_name)){
-            case "electronics":
-                $e = ["TV", "Cellphone", "Camera", "Laptops"];
+            case "development":
+                $e = ["Web Development", "Mobile Apps", "Data Science", "Game Development"];
                 return response()->json($e);
                 break;
-            case "books":
-                $b = ["Book", "Novel", "Magazine"];
+            case "design":
+                $b = ["Graphic Design", "UI/UX", "Animation", "Illustration"];
                 return response()->json($b);
                 break;
-            case "homerequirements":
-                $h = ["Furniture", "Lighting", "Mattress"];
+            case "business":
+                $h = ["Entrepreneurship", "Marketing", "Finance", "Management"];
                 return response()->json($h);
                 break;
             default:
